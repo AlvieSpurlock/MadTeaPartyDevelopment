@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Become an Affiliate · Mad Tea Party Development</title>
-  <meta name="description" content="Earn 25% of every Looking Glass, Queens Court or Revenue Simulator sale you send. Apply for your link, viewer code, demo and assets.">
+  <meta name="description" content="Earn 25% of every Looking Glass or Queens Court sale you send. Apply for your link, viewer code, demo and assets.">
   <meta name="theme-color" content="#0a140f">
   <link rel="icon" href="assets/logos/mad-tea-party.webp">
   <link rel="me" href="https://mastodon.social/@alviespurlock">
@@ -16,7 +16,15 @@
   .aff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
   .aff-grid ul, .aff-grid ol, .aff-rules ul { text-align: left; line-height: 1.6; padding-left: 20px; }
   .aff-grid li, .aff-rules li { margin: 6px 0; }
-  .aff-cta { text-align: center; margin-top: 30px; } .aff-cta p { opacity: .8; margin-top: 10px; }
+  .aff-cta { text-align: center; margin-top: 40px; } .aff-cta p { opacity: .8; margin-top: 10px; }
+  .aff-pick-title { margin: 0; }
+  .aff-pick { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin: 22px auto 6px; max-width: 900px; }
+  .aff-pick .panel-inner { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+  .aff-pick h3 { margin: 0; } .aff-pick .aff-sub { margin: 0; opacity: .8; }
+  .aff-pick .btn { width: 100%; max-width: 300px; justify-content: center; }
+  .aff-logo { width: 64px; height: 64px; object-fit: contain; }
+  .aff-more { font-size: .9rem; color: var(--muted); }
+  @media (max-width: 700px) { .aff-pick { grid-template-columns: 1fr; } }
   .lb { list-style: none; margin: 0 auto; padding: 0; max-width: 620px; display: grid; gap: 10px; }
   .lb li { display: flex; align-items: center; gap: 14px; padding: 12px 18px; border-radius: 12px; background: var(--moss); border: 1px solid var(--line); text-align: left; }
   .lb li.top { border-color: var(--gold); }
@@ -42,11 +50,10 @@
       <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
       <nav class="nav-links">
         <a href="index.html">Shop</a>
-        <a href="games.html">Games</a>
-        <a href="transparency.html">Transparency</a>
+        <a href="https://marchharegames.com/">Games ↗</a>
         <a href="coalition.html">Coalition</a>
         <a href="socials.html">Socials</a>
-        <a href="games.html" class="btn violet small"><img src="assets/icons/key_gold.webp" alt="">March Hare Games</a>
+        <a href="https://marchharegames.com/" class="btn violet small"><img src="assets/icons/key_gold.webp" alt="">March Hare Games</a>
       </nav>
     </div>
   </header>
@@ -59,7 +66,7 @@
         <p class="kicker">~ pull up a chair at the table ~</p>
         <h1 data-wobble>Become an Affiliate</h1>
         <div class="divider" aria-hidden="true"></div>
-        <p class="tagline">Share Looking Glass, Queens Court or the Mobile Game Revenue Simulator with your audience and keep 25% of every sale you send. Any audience size welcome.</p>
+        <p class="tagline">Share Looking Glass or Queens Court with your audience and keep 25% of every sale you send. Any audience size welcome.</p>
       </div>
     </section>
     <section class="section" style="padding-top:20px">
@@ -79,7 +86,8 @@
           </ul></div></div>
           <div class="panel reveal"><div class="panel-inner"><h3>How it works</h3><ol>
             <li>Fill in the 5-question form: your name, email, channel, who sent you (if anyone), and whether you'd like to be named in shout-outs. You don't have to use the apps to share them, but every affiliate gets the free demo to try.</li>
-            <li>Within 24 hours I email you your affiliate link, your viewer code, the demo, the assets and your day-1 kit.</li>
+            <li>Request your affiliate link on Gumroad at <a href="https://madteaparty.gumroad.com/affiliates" target="_blank" rel="noopener">madteaparty.gumroad.com/affiliates</a>, using the same email. Gumroad tracks your sales and pays your 25%.</li>
+            <li>Within 24 hours I approve you on Gumroad and email your viewer code, the demo, the assets and your day-1 kit.</li>
             <li>Show it on stream, in panels, on clips or in videos, with your link.</li>
             <li>Every sale through your link pays you 25%.</li>
           </ol></div></div>
@@ -92,7 +100,29 @@
           <li><b>Shout-outs are opt-in.</b> You're only named on the leaderboard or in the monthly note if you say yes, and dollar amounts are never shared without your OK.</li>
           <li><b>Your own license only.</b> One license covers one person or business and their own projects; running it for clients needs a license for each business.</li>
         </ul></div></div>
-        <div class="aff-cta reveal"><a class="btn" id="aff-apply" data-track="studio.affiliate-apply" href="#">Apply to become an affiliate</a><p>Any audience size is welcome, and you don't have to use the apps yourself. It takes about a minute.</p></div>
+        <div class="aff-cta reveal" id="apply">
+          <h2 class="aff-pick-title">Pick your app</h2>
+          <p>Each app has its own short form. Want to share both? Fill in both.</p>
+          <div class="aff-pick">
+            <div class="panel"><div class="panel-inner">
+              <img class="aff-logo" src="assets/logos/looking-glass.svg" alt="">
+              <h3>Looking Glass</h3>
+              <p class="aff-sub">$14.99 · clips and posts for streamers</p>
+              <a class="btn" data-aff-form="looking-glass" data-track="looking-glass.affiliate-apply" href="#">1. Apply for Looking Glass</a>
+              <a class="btn violet" href="https://madteaparty.gumroad.com/affiliates" target="_blank" rel="noopener">2. Request your Gumroad link</a>
+              <a class="aff-more" href="looking-glass/affiliates.html">See the Looking Glass leaderboard</a>
+            </div></div>
+            <div class="panel"><div class="panel-inner">
+              <img class="aff-logo" src="assets/logos/queens-court.svg" alt="">
+              <h3>Queens Court</h3>
+              <p class="aff-sub">$19.99 · your indie launch team</p>
+              <a class="btn" data-aff-form="queens-court" data-track="queens-court.affiliate-apply" href="#">1. Apply for Queens Court</a>
+              <a class="btn violet" href="https://madteaparty.gumroad.com/affiliates" target="_blank" rel="noopener">2. Request your Gumroad link</a>
+              <a class="aff-more" href="queens-court/affiliates.html">See the Queens Court leaderboard</a>
+            </div></div>
+          </div>
+          <p>Use the same email on the form and on Gumroad so I can match them up. Any audience size is welcome, and you don't have to use the apps yourself.</p>
+        </div>
       </div>
     </section>
   </main>
@@ -103,7 +133,7 @@
       <div class="foot">
         <div>
           <a class="brand" href="index.html"><img class="logo" src="assets/logos/mad-tea-party.webp" alt=""><span>Mad Tea Party<small>Development</small></span></a>
-          <p>By a player, for the players. Home of March Hare Games.</p>
+          <p>By a player, for the players. The games live next door at March Hare Games.</p>
         </div>
         <div>
           <h4>Shop</h4>
@@ -115,17 +145,17 @@
         <div>
           <h4>Games</h4>
           <ul>
-            <li><a href="mimic-masters/index.html">Mimic Masters</a></li>
-            <li><a href="scorchlet/index.html">Scorchlet</a></li>
-            <li><a href="hero-impervious/index.html">Hero Impervious</a></li>
-            <li><a href="we-built-this-city/index.html">We Built This City</a></li>
+            <li><a href="https://marchharegames.com/mimic-masters/">Mimic Masters</a></li>
+            <li><a href="https://marchharegames.com/scorchlet/">Scorchlet</a></li>
+            <li><a href="https://marchharegames.com/hero-impervious/">Hero Impervious</a></li>
+            <li><a href="https://marchharegames.com/we-built-this-city/">We Built This City</a></li>
           </ul>
         </div>
         <div>
           <h4>Contact</h4>
           <ul>
             <li><a href="index.html#contact">Send a Raven</a></li>
-            <li><a href="transparency.html">Transparency</a></li>
+            <li><a href="https://marchharegames.com/transparency">Charity giving (March Hare Games)</a></li>
             <li><a href="coalition.html">The Coalition</a></li>
           </ul>
         </div>
@@ -140,9 +170,12 @@
   <script src="data/products.js"></script>
   <script>
   (function () {
-    var P = window.PRODUCTS || {}, a = document.getElementById("aff-apply");
-    if (P.affiliateForm) { a.href = P.affiliateForm; a.target = "_blank"; a.rel = "noopener"; }
-    else { a.href = "mailto:" + (P.supportEmail || "madteapartydevelopment@outlook.com") + "?subject=Affiliate%20application&body=Name%3A%0AChannel%20link%3A%0AWho%20sent%20you%3F%20(optional)%3A%0AOK%20to%20name%20you%20in%20shout-outs%3F%20(yes%2Fno)%3A"; }
+    var P = window.PRODUCTS || {};
+    document.querySelectorAll("[data-aff-form]").forEach(function (a) {
+      var app = P[a.getAttribute("data-aff-form")] || {};
+      if (app.affiliateForm) { a.href = app.affiliateForm; a.target = "_blank"; a.rel = "noopener"; }
+      else { a.href = "mailto:" + (P.supportEmail || "madteapartydevelopment@outlook.com") + "?subject=" + encodeURIComponent("Affiliate application: " + (app.name || "")); }
+    });
   })();
   </script>
   <script src="assets/leaderboard.js"></script>

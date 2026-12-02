@@ -36,10 +36,11 @@
   });
   // Affiliate sign-up buttons
   document.querySelectorAll("[data-affiliate]").forEach(a => {
-    const form = P.affiliateForm || P.affiliateSignup;
+    const app = a.dataset.product || (location.pathname.match(/(queens-court|looking-glass)\//) || [])[1] || "";
+    const form = (P[app] && P[app].affiliateForm) || "";
     if (form) { a.href = form; a.target = "_blank"; a.rel = "noopener"; }
     else if (P.supportEmail) a.href = "mailto:" + P.supportEmail + "?subject=Affiliate%20application&body=Name%3A%0AChannel%20link%3A%0AWho%20sent%20you%3F%20(optional)%3A%0AOK%20to%20name%20you%20in%20shout-outs%3F%20(yes%2Fno)%3A";
-    if (a.dataset.affiliate === "apply") a.setAttribute("data-track", "studio.affiliate-apply");
+    if (a.dataset.affiliate === "apply") a.setAttribute("data-track", (app || "studio") + ".affiliate-apply");
   });
   // Screenshot slots: until the file exists, show what belongs there
   document.querySelectorAll(".shot img").forEach(img => {

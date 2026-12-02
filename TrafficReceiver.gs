@@ -30,7 +30,6 @@ var BRANDS = [
   { tab: 'Mad Tea Party Development', color: '#3a2463', sections: [
     ['Studio', [
       ['Software Shop (home)', 'studio.index.html'],
-      ['Transparency', 'studio.transparency.html'],
       ['Ethical Indie Dev Coalition', 'studio.coalition.html'],
       ['Socials', 'studio.socials.html'],
       ['Founding Members', 'studio.founding-members.html'],
@@ -106,7 +105,8 @@ var BRANDS = [
       ['Looking Glass - free demo downloads', 'looking-glass.demo-download.html'],
       ['Queens Court - free demo downloads', 'queens-court.demo-download.html'],
       ['Revenue Simulator - Buy button clicks', 'revenue-simulator.buy.html'],
-      ['Affiliate applications (Apply button clicks)', 'studio.affiliate-apply.html'],
+      ['Looking Glass affiliate applications (Apply clicks)', 'looking-glass.affiliate-apply.html'],
+      ['Queens Court affiliate applications (Apply clicks)', 'queens-court.affiliate-apply.html'],
       ['LevelPlay - Fab store clicks', 'dev-kits.levelplay-fab.html'],
       ['LevelPlay - Unity store clicks', 'dev-kits.levelplay-unity.html'],
       ['LevelPlay - Gumroad store clicks', 'dev-kits.levelplay-gumroad.html'],
@@ -122,11 +122,16 @@ var BRANDS = [
     ]]
   ]},
   { tab: 'March Hare Games', color: '#5b2a86', sections: [
-    ['Studio', [
-      ['March Hare Games (home)', 'studio.games.html']
+    ['marchharegames.com', [
+      ['Home', 'march-hare.index.html'],
+      ['Giving & Transparency', 'march-hare.transparency.html'],
+      ['Support', 'march-hare.support.html'],
+      ['Privacy Policy', 'march-hare.privacy.html'],
+      ['Terms of Use', 'march-hare.terms.html']
     ]],
     ['Games', [
-      ['Mimic Masters (on the studio site)', 'mimic-masters.index.html'],
+      ['Mimic Masters (on marchharegames.com)', 'mimic-masters.index.html'],
+      ['Mimic Masters free demo', 'mimic-masters.play.html'],
       ['Scorchlet', 'scorchlet.index.html'],
       ['Hero Impervious', 'hero-impervious.index.html'],
       ['We Built This City', 'we-built-this-city.index.html']

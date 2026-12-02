@@ -11,8 +11,8 @@
    An empty list shows a friendly "be the first" note instead.
    ========================================================== */
 (function () {
-  var MM  = { name: "Mimic Masters", by: "March Hare Games", url: "../mimic-masters/index.html", logo: "assets/logos/mimic-masters.webp" };
-  var SC  = { name: "Scorchlet", by: "March Hare Games", url: "../scorchlet/index.html", logo: "assets/logos/scorchlet.webp" };
+  var MM  = { name: "Mimic Masters", by: "March Hare Games", url: "https://marchharegames.com/mimic-masters/", logo: "assets/logos/mimic-masters.webp" };
+  var SC  = { name: "Scorchlet", by: "March Hare Games", url: "https://marchharegames.com/scorchlet/", logo: "assets/logos/scorchlet.webp" };
   var DND = { name: "D&D Combat Balancer", by: "Mad Tea Party Development", url: "../dnd-combat-balancer/index.html", logo: "assets/covers/dnd-combat-balancer.webp" };
   var AL  = { name: "Asset Logger", by: "Mad Tea Party Development", url: "../asset-logger/index.html", logo: "assets/covers/asset-logger.webp" };
   var SIM = { name: "Mobile Game Revenue Simulator", by: "Mad Tea Party Development", url: "../revenue-simulator/index.html", logo: "assets/icons/coins_pouch.webp" };

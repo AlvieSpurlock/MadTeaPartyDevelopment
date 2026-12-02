@@ -7,8 +7,11 @@ if (menuBtn && links) menuBtn.addEventListener("click", () => menuBtn.setAttribu
 
 document.querySelectorAll("[data-year]").forEach(el => (el.textContent = new Date().getFullYear()));
 
+// In-app browsers (TikTok, Instagram, Facebook...) show pages without the fade-in, so nothing starts hidden.
+const inApp = /FBAN|FBAV|FB_IAB|FB4A|FBIOS|Instagram|musical_ly|Bytedance|TikTok|trill_|Snapchat|LinkedInApp|Twitter|Pinterest|Line\/|; wv\)/i.test(navigator.userAgent || "") || /[?&]inapp=1/.test(location.search);
+if (inApp) { document.documentElement.classList.add("inapp"); const st = document.createElement("style"); st.textContent = ".inapp .reveal{opacity:1!important;transform:none!important;transition:none!important}"; document.head.appendChild(st); }
 const items = document.querySelectorAll(".reveal");
-if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+if ("IntersectionObserver" in window && !inApp && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.1 });
   items.forEach(el => io.observe(el));
 } else items.forEach(el => el.classList.add("in"));

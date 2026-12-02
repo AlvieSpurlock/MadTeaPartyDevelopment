@@ -1,7 +1,10 @@
 // Little bits of magic: mobile menu, footer year, fireflies,
 // wobbly title letters and fade-in on scroll.
 document.documentElement.classList.add("js");
-const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+// In-app browsers (TikTok, Instagram, Facebook...) show pages without the fade-in, so nothing starts hidden.
+const inApp = /FBAN|FBAV|FB_IAB|FB4A|FBIOS|Instagram|musical_ly|Bytedance|TikTok|trill_|Snapchat|LinkedInApp|Twitter|Pinterest|Line\/|; wv\)/i.test(navigator.userAgent || "") || /[?&]inapp=1/.test(location.search);
+if (inApp) { document.documentElement.classList.add("inapp"); const st = document.createElement("style"); st.textContent = ".inapp .reveal{opacity:1!important;transform:none!important;transition:none!important}"; document.head.appendChild(st); }
+const calm = inApp || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // mobile menu
 const menuBtn = document.querySelector(".menu-btn");
